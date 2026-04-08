@@ -4,7 +4,17 @@ import { normalizeLines } from './utils/geometry';
 export type Tool = 'select' | 'solid' | 'dashed' | 'fill' | 'erase';
 
 export interface Point { x: number; y: number }
-export interface Line { id: string; p1: Point; p2: Point; type: 'solid' | 'dashed' }
+export interface Line {
+  id: string;
+  p1: Point;
+  p2: Point;
+  type: 'solid' | 'dashed';
+  label?: string;
+  /** Optional unit vector telling Canvas2D which side of the line to place
+   *  the label on. Set by the starter templates so labels sit OUTSIDE the
+   *  polygon they belong to. */
+  labelOffset?: Point;
+}
 export interface Face { id: string; points: Point[]; color: string }
 
 interface AppState {

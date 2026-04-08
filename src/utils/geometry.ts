@@ -84,7 +84,9 @@ export function normalizeLines(lines: Line[]): Line[] {
           id: `${line.id}_${idCounter++}`,
           p1,
           p2,
-          type: line.type
+          type: line.type,
+          label: line.label,
+          labelOffset: line.labelOffset
         });
       }
     }
@@ -96,6 +98,11 @@ export function normalizeLines(lines: Line[]): Line[] {
     const p2Str = `${Math.round(line.p2.x * 10) / 10},${Math.round(line.p2.y * 10) / 10}`;
     if (p1Str === p2Str) return;
     const key = p1Str < p2Str ? `${p1Str}-${p2Str}` : `${p2Str}-${p1Str}`;
+    // Last write wins. This intentionally allows both directions of line
+    // type conversion: drawing solid over dashed turns the segment solid,
+    // and drawing dashed over solid turns it dashed. (3D folding still
+    // works regardless because Canvas3D auto-treats shared edges as
+    // implicit hinges when no explicit dashed line is present.)
     segmentMap.set(key, line);
   });
 
