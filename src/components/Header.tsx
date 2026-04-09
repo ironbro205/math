@@ -17,9 +17,9 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
         >
           <Menu size={20} />
         </button>
-        <span className="text-xs sm:text-sm text-gray-400 truncate">각기둥 전개도 그리기</span>
-        <span className="hidden sm:inline text-xs text-gray-500 shrink-0">made by. 철쌤</span>
+        <span className="text-sm sm:text-base text-gray-100 font-medium truncate">각기둥 전개도 그리기</span>
       </div>
+      <span className="text-[10px] sm:text-xs text-gray-400 shrink-0 ml-2">made by. 철쌤</span>
     </header>
   );
 };
